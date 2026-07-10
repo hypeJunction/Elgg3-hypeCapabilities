@@ -29,7 +29,9 @@ if (function_exists('_elgg_services')) {
         }
         // Re-register plugin views and flush the view location cache so that
         // views installed after bootCore() (e.g. input/role) are resolvable.
-        _elgg_services()->views->registerPluginViews($plugin->getPath());
+        // Elgg 7 removed ViewsService::registerViewsFromPath(). ElggPlugin itself now
+        // calls registerViewsFromPath($this->getPath()) — the exact equivalent.
+        _elgg_services()->views->registerViewsFromPath($plugin->getPath());
         _elgg_services()->views->cacheConfiguration(_elgg_services()->serverCache);
         try { elgg_trigger_event('init', 'system'); } catch (\Throwable $e) {}
     }
